@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduExam - CBT Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="assets/logo.png" alt="EduExam Logo">
+                <h1>EduExam CBT Platform</h1>
+            </div>
+            <div id="user-info"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <h2>Student Login</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input type="text" id="student-id" placeholder="Enter your student ID">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" onclick="login()">Login</button>
+                <p id="login-error" class="error"></p>
+                <p>Don't have an account? <a href="#" onclick="showPage('registration-page')">Register here</a></p>
+                <p>Admin? <a href="#" onclick="showPage('admin-login-page')">Login here</a></p>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="registration-page" class="page">
+            <h2>Student Registration</h2>
+            <div class="form-group">
+                <label for="reg-student-id">Student ID</label>
+                <input type="text" id="reg-student-id" placeholder="Enter your student ID">
+            </div>
+            <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" placeholder="Create a password">
+            </div>
+            <h3>Select 11 Subjects</h3>
+            <div id="subject-selection" class="subject-grid">
+                <!-- Subjects will be populated by JavaScript -->
+            </div>
+            <p id="subject-error" class="error"></p>
+            <button class="btn btn-primary" onclick="register()">Register</button>
+            <button class="btn btn-secondary" onclick="showPage('login-page')">Back to Login</button>
+        </div>
+
+        <!-- Exam Page -->
+        <div id="exam-page" class="page">
+            <div class="exam-header">
+                <h2 id="exam-subject">Subject: Mathematics</h2>
+                <div class="timer" id="timer">00:30:00</div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text">Question will appear here</div>
+                <div class="options-container" id="options-container">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="question-nav" id="question-nav">
+                <!-- Navigation buttons will be populated by JavaScript -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn-primary" id="prev-btn" onclick="navigateQuestion(-1)">Previous</button>
+                <button class="btn btn-primary" id="next-btn" onclick="navigateQuestion(1)">Next</button>
+                <button class="btn btn-danger" onclick="finishExam()">Finish Exam</button>
+            </div>
+        </div>
+
+        <!-- Results Page (Admin Only) -->
+        <div id="results-page" class="page">
+            <h2>Exam Results</h2>
+            <div class="admin-controls">
+                <button class="btn btn-primary" onclick="loadResults()">Load Results</button>
+                <button class="btn btn-success" onclick="exportResults()">Export to Excel</button>
+                <button class="btn btn-danger" onclick="printResults()">Print Results</button>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Results will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="admin-login-page" class="page">
+            <h2>Admin Login</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Admin username">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Admin password">
+                </div>
+                <button class="btn btn-primary" onclick="adminLogin()">Login</button>
+                <p id="admin-login-error" class="error"></p>
+                <button class="btn btn-secondary" onclick="showPage('login-page')">Back to Student Login</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>EduExam CBT Platform &copy; 2025. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
